@@ -40,6 +40,7 @@ from .config import (
     identity_anchor_enabled, ingest_ledger_mode, lcm_env_get, profile_bound, uid_recognition_enabled,
 )
 from .dag import CondensationPublicationRejected, SummaryDAG, SummaryNode
+from .prune import DeterministicPruneMixin
 from . import ingest_ledger, sender_capture, survival_codec
 from . import maintenance_scheduler
 from . import tokens as _token_counter
@@ -740,6 +741,7 @@ class LCMEngine(
     BypassMixin,
     PrefixMatchingMixin,
     DelegateChildMixin,
+    DeterministicPruneMixin,
     ContextEngine,
 ):
     """Lossless Context Management engine.

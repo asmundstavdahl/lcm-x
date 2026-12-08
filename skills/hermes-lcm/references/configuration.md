@@ -295,6 +295,27 @@ A published retained-occurrence escape logs one WARNING per pass naming the stor
 - `LCM_SUMMARY_PROMPT_VERSION` (default `1`; env only): `1` keeps the original summariser prompts and 2x output ceiling; `2` opts in to the v2 prompts (six fixed headings, focus directives in the trusted policy, topic label tagged in the transcript message) and a 3x ceiling. Opt-in `3` uses version `1` with three rules when summaries are merged into a condensed node (leaves and rollups keep version `1` unchanged: a rollup is summarised at depth 0, like a leaf): keep each name with its value, keep different names separate and use the newer value for the same name, and omit whole pairs only when needed and list their names on the closing line. The merge prompt has been measured only on synthetic conversations with a stand-in model; its tighter retry has not been measured. Other values fall back to `1` with a config warning. (#646)
 
 
+## Tool-result prune (`LCM_PRUNE_*`)
+
+The deterministic, no-LLM tool-result prune reads its own keys (it does not register them in
+the config registry, so they are not in the generated table below). See
+[docs/tool-result-prune.md](https://github.com/electricsheephq/lcm-x/blob/main/docs/tool-result-prune.md).
+
+| Key | Default | Meaning |
+| --- | --- | --- |
+| `LCM_PRUNE_ENABLED` | `true` | master switch |
+| `LCM_PRUNE_MIN_CHARS` | `500` | below this a single result is never digested |
+| `LCM_PRUNE_PROTECT_LAST` / `LCM_PRUNE_PROTECT_FIRST` | engine values | rows kept raw at each end |
+| `LCM_PRUNE_COLD_MIN_RECLAIM_TOKENS` | `4096` | minimum reclaim on an expired cache |
+| `LCM_PRUNE_WARM` | `true` | allow warm commits; `off` keeps the prune cold-only |
+| `LCM_PRUNE_WARM_MIN_RECLAIM_TOKENS` | `12000` | minimum reclaim on a warm cache |
+| `LCM_PRUNE_WARM_TRIGGER_RATIO` | `0.40` | share of `threshold_tokens` before a warm prune |
+| `LCM_PRUNE_ARGS` / `LCM_PRUNE_ARGS_MIN_CHARS` | `true` / `300` | old write/patch argument payloads |
+| `LCM_PRUNE_DUP_MIN_CHARS` / `LCM_PRUNE_BATCH_MIN` | `80` / `3` | duplicate and small-run floors |
+| `LCM_PRUNE_DIGEST_MAX_CHARS` | `260` | digest cap (optional fields are dropped, never the pointer) |
+| `LCM_PRUNE_DRY_RUN` | `false` | log the plan, change nothing |
+
+
 ## Generated scalar environment reference
 
 > **Unsupported/experimental: not maintained; do not enable.** Durable sensitive-pattern redaction (`LCM_SENSITIVE_PATTERNS_ENABLED`) stays off by default. It is no longer maintained, and a bug that occurs only with it enabled is not fixed. The cloud embedding privacy filter (`LCM_EMBEDDING_PRIVACY_ENABLED`) is a separate setting, and this note does not cover it. If you already enabled it, set it to `false`; rows it already redacted stay redacted, and new content is then stored without redaction.
