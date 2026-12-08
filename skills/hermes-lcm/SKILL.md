@@ -24,6 +24,7 @@ Reference map:
 - Architecture and data ownership: `references/architecture.md`
 - Diagnostics and safe operator workflow: `references/diagnostics.md`
 - Recall tools and routing: `references/recall-tools.md`
+- The deterministic tool-result prune and its gates: `docs/tool-result-prune.md` (keys in `references/configuration.md`)
 - `/new`, session continuity, and `/lcm rotate`: `references/session-lifecycle.md`
 - Canonical runtime recall policy: `references/recall-policy.md`
 
